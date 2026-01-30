@@ -1,0 +1,127 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom scrollbar */
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+.dark .scrollbar-thin::-webkit-scrollbar-thumb {
+  background: #475569;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Glassmorphism */
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.dark .glass {
+  background: rgba(30, 41, 59, 0.7);
+}
+
+/* Achievement card polaroid effect */
+.polaroid {
+  background: white;
+  padding: 0.75rem 0.75rem 2rem 0.75rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  transform: rotate(var(--rotation, 0deg));
+  transition: transform 0.3s ease;
+}
+
+.polaroid:hover {
+  transform: rotate(0deg) scale(1.05);
+  z-index: 10;
+}
+
+/* RPG Skill bar gradient */
+.skill-bar-intel {
+  background: linear-gradient(90deg, #3b82f6, #60a5fa);
+}
+
+.skill-bar-wisdom {
+  background: linear-gradient(90deg, #a855f7, #c084fc);
+}
+
+.skill-bar-strength {
+  background: linear-gradient(90deg, #ef4444, #f87171);
+}
+
+.skill-bar-charm {
+  background: linear-gradient(90deg, #f59e0b, #fbbf24);
+}
+
+/* Level up glow effect */
+.level-up-glow {
+  animation: levelUpPulse 0.5s ease-out;
+}
+
+@keyframes levelUpPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 20px rgba(99, 102, 241, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(99, 102, 241, 0);
+  }
+}
+
+/* Drag and drop styles */
+.dragging {
+  opacity: 0.5;
+  transform: rotate(3deg);
+}
+
+.drop-target {
+  outline: 2px dashed #6366f1;
+  outline-offset: -2px;
+  background: rgba(99, 102, 241, 0.05);
+}
+
+/* Smart input typing animation */
+.typing-cursor::after {
+  content: '|';
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+/* Achievement timeline */
+.timeline-line {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, #e2e8f0, #6366f1, #e2e8f0);
+}
+
+.dark .timeline-line {
+  background: linear-gradient(to bottom, #334155, #6366f1, #334155);
+}
